@@ -1,7 +1,7 @@
 import plotly.graph_objects as go
 import pandas as pd
 
-# ── Paleta São João Clean ─────────────────────────────────────────────────────
+
 COR = {
     "fundo":     "#FAFBFF",
     "fundo2":    "#F0F4FF",

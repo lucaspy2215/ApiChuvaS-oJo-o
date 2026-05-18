@@ -1,7 +1,4 @@
-/* ═══════════════════════════════════════════════════════
-   TEMA CLARO — São João
-   static/style_light.css
-═══════════════════════════════════════════════════════ */
+
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
 
 :root {
@@ -123,3 +120,41 @@ ul[data-baseweb="menu"] li,
 .flag.f-g { background: #27AE60; }
 .flag.f-b { background: #5B9BD5; }
 @keyframes sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+/* ── Tab selecionada: só azul ── */
+[data-baseweb="tab"][aria-selected="true"],
+button[data-baseweb="tab"][aria-selected="true"] {
+    border-bottom: 3px solid var(--azul) !important;
+    color: var(--azul-esc) !important;
+    font-weight: 600 !important;
+}
+[data-baseweb="tab-highlight"] { background-color: var(--azul) !important; }
+
+/* ── Material Icons: base para substituição via JS ── */
+span.material-symbols-rounded {
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--azul) !important;
+    letter-spacing: normal !important;
+    vertical-align: middle !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+}
+
+/* ── Dropdown multiselect ── */
+div[data-baseweb="popover"] li,
+ul[data-baseweb="menu"] li,
+[data-baseweb="menu"] [role="option"] {
+    color: var(--texto) !important;
+    background: white !important;
+}
+[data-baseweb="menu"] [aria-selected="true"],
+[data-baseweb="menu"] li:hover {
+    background: #EBF4FF !important;
+    color: var(--azul-esc) !important;
+}
+[data-baseweb="menu"] li:first-child {
+    color: var(--azul-esc) !important;
+    font-weight: 600 !important;
+}
