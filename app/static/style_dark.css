@@ -1,0 +1,77 @@
+/* ═══════════════════════════════════════════════════════
+   TEMA ESCURO — São João
+   static/style_dark.css
+   (carregado em ADIÇÃO ao style_light.css)
+═══════════════════════════════════════════════════════ */
+
+:root {
+    --bg:        #0F1923;
+    --bg2:       #162030;
+    --bg3:       #1E2D3D;
+    --texto:     #E8EFF9;
+    --cinza:     #8899AA;
+    --borda:     #2C5F8A;
+    --sombra:    rgba(89,155,213,0.20);
+}
+
+html, body,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background-color: #0F1923 !important;
+    color: #E8EFF9 !important;
+}
+
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #162030 0%, #0F1923 100%) !important;
+    border-right: 3px solid #5B9BD5 !important;
+}
+[data-testid="stSidebarContent"] * { color: #E8EFF9 !important; }
+
+h1, h2, h3, h4 { color: #89CFF0 !important; }
+p, li, label, .stMarkdown { color: #E8EFF9 !important; }
+
+[data-testid="stMetric"] {
+    background: #162030 !important;
+    border: 1.5px solid #2C5F8A !important;
+    border-top: 4px solid #5B9BD5 !important;
+}
+[data-testid="stMetricValue"] { color: #89CFF0 !important; }
+[data-testid="stMetric"] label { color: #8899AA !important; }
+[data-testid="stMetricDelta"] { color: #27AE60 !important; }
+
+[data-baseweb="tab-list"] { background: #162030 !important; border-bottom: 2px solid #2C5F8A !important; }
+[data-baseweb="tab"] { color: #8899AA !important; }
+[data-baseweb="tab"][aria-selected="true"],
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: #89CFF0 !important;
+    border-bottom: 3px solid #5B9BD5 !important;
+}
+[data-baseweb="tab-highlight"] { background-color: #5B9BD5 !important; }
+
+div[data-baseweb="select"] > div { background: #162030 !important; border-color: #2C5F8A !important; color: #E8EFF9 !important; }
+div[data-baseweb="select"] * { color: #E8EFF9 !important; }
+
+div[data-baseweb="popover"] li,
+ul[data-baseweb="menu"] li,
+[data-baseweb="menu"] [role="option"] {
+    color: #E8EFF9 !important;
+    background: #162030 !important;
+}
+[data-baseweb="menu"] [aria-selected="true"],
+[data-baseweb="menu"] li:hover { background: #1E2D3D !important; color: #89CFF0 !important; }
+
+/* ── Botões no dark ── */
+[data-testid="stButton"] button {
+    background: #162030 !important;
+    color: #89CFF0 !important;
+    border: 1.5px solid #2C5F8A !important;
+}
+[data-testid="stButton"] button:hover {
+    border-color: #5B9BD5 !important;
+    background: #1E2D3D !important;
+}
+
+[data-testid="stCaptionContainer"] p { color: #6B7C8E !important; }
+
+::-webkit-scrollbar-track { background: #0F1923; }
+::-webkit-scrollbar-thumb { background: #2C5F8A; }

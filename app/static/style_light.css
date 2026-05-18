@@ -1,0 +1,125 @@
+/* ═══════════════════════════════════════════════════════
+   TEMA CLARO — São João
+   static/style_light.css
+═══════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+    --bg:          #FAFBFF;
+    --bg2:         #F0F4FF;
+    --bg3:         #E8EFF9;
+    --azul:        #5B9BD5;
+    --azul-bebe:   #89CFF0;
+    --azul-esc:    #2C5F8A;
+    --vermelho:    #C0392B;
+    --amarelo:     #E8A020;
+    --verde:       #27AE60;
+    --texto:       #1A2B3C;
+    --cinza:       #6B7C8E;
+    --borda:       #D0DCF0;
+    --sombra:      rgba(91,155,213,0.12);
+    --fonte-titulo: 'Playfair Display', Georgia, serif;
+    --fonte-corpo:  'Lora', Georgia, serif;
+}
+
+/* ── Base ── */
+html, body,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background-color: var(--bg) !important;
+    color: var(--texto) !important;
+    font-family: var(--fonte-corpo) !important;
+}
+
+/* ── Sidebar ── */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #EBF2FA 0%, var(--bg2) 100%) !important;
+    border-right: 3px solid var(--azul-bebe) !important;
+}
+[data-testid="stSidebarContent"] * { color: var(--texto) !important; }
+
+/* ── Tipografia ── */
+h1, h2, h3, h4 { font-family: var(--fonte-titulo) !important; color: var(--azul-esc) !important; }
+p, li, label, .stMarkdown { font-family: var(--fonte-corpo) !important; color: var(--texto) !important; }
+
+/* ── KPIs ── */
+[data-testid="stMetric"] {
+    background: white !important;
+    border: 1.5px solid var(--borda) !important;
+    border-top: 4px solid var(--azul-bebe) !important;
+    border-radius: 10px !important;
+    padding: 16px !important;
+    box-shadow: 0 2px 12px var(--sombra);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+[data-testid="stMetric"]:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--sombra); }
+[data-testid="stMetric"] label { color: var(--cinza) !important; font-size: 0.78em !important; text-transform: uppercase; letter-spacing: 0.06em; }
+[data-testid="stMetricValue"] { color: var(--azul-esc) !important; font-family: var(--fonte-titulo) !important; font-size: 1.55em !important; }
+[data-testid="stMetricDelta"] { color: var(--verde) !important; }
+
+/* ── Abas ── */
+[data-baseweb="tab-list"] { background: white !important; border-bottom: 2px solid var(--borda) !important; }
+[data-baseweb="tab"] { color: var(--cinza) !important; font-family: var(--fonte-corpo) !important; font-size: 0.9em !important; }
+[data-baseweb="tab"][aria-selected="true"],
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: var(--azul-esc) !important;
+    border-bottom: 3px solid var(--azul) !important;
+    font-weight: 600 !important;
+}
+[data-baseweb="tab-highlight"] { background-color: var(--azul) !important; }
+
+/* ── Selects ── */
+div[data-baseweb="select"] > div { background: white !important; border-color: var(--borda) !important; color: var(--texto) !important; }
+div[data-baseweb="select"] * { color: var(--texto) !important; }
+
+/* ── Dropdown (multiselect options) ── */
+div[data-baseweb="popover"] li,
+ul[data-baseweb="menu"] li,
+[data-baseweb="menu"] [role="option"] {
+    color: var(--texto) !important;
+    background: white !important;
+}
+[data-baseweb="menu"] [aria-selected="true"],
+[data-baseweb="menu"] li:hover { background: #EBF4FF !important; color: var(--azul-esc) !important; }
+[data-baseweb="menu"] li:first-child { color: var(--azul-esc) !important; font-weight: 600 !important; }
+
+/* ── Botões ── */
+[data-testid="stButton"] button {
+    background: white !important;
+    color: var(--azul-esc) !important;
+    border: 1.5px solid var(--borda) !important;
+    border-radius: 8px !important;
+    font-family: var(--fonte-corpo) !important;
+    font-size: 0.9em !important;
+    padding: 8px 16px !important;
+    transition: all 0.2s !important;
+}
+[data-testid="stButton"] button:hover {
+    border-color: var(--azul) !important;
+    box-shadow: 0 2px 8px var(--sombra) !important;
+    color: var(--azul-esc) !important;
+}
+
+/* ── Caption ── */
+[data-testid="stCaptionContainer"] p {
+    font-size: 0.96em !important;
+    color: #5B7A99 !important;
+    font-style: italic;
+    font-family: var(--fonte-corpo) !important;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--azul-bebe); border-radius: 8px; }
+
+/* ── Bandeirinha CSS ── */
+.bandeirinha-bar { display: flex; justify-content: center; margin: 8px 0; }
+.flag { width: 22px; height: 28px; clip-path: polygon(0 0,100% 0,100% 75%,50% 100%,0 75%); animation: sway 2s ease-in-out infinite; }
+.flag:nth-child(even) { animation-delay: 0.25s; }
+.flag:nth-child(3n)   { animation-delay: 0.5s; }
+.flag.f-r { background: #C0392B; }
+.flag.f-y { background: #E8A020; }
+.flag.f-g { background: #27AE60; }
+.flag.f-b { background: #5B9BD5; }
+@keyframes sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }

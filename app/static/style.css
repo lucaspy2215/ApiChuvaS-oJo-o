@@ -1,0 +1,267 @@
+/* ═══════════════════════════════════════════════════════
+   TEMA SÃO JOÃO — Limpo, Branco Neve, Azul Bebê
+   static/style.css
+═══════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+    --fundo:       #FAFBFF;
+    --fundo2:      #F0F4FF;
+    --fundo3:      #E8EFF9;
+    --azul:        #5B9BD5;
+    --azul-bebe:   #89CFF0;
+    --azul-esc:    #2C5F8A;
+    --vermelho:    #C0392B;
+    --amarelo:     #E8A020;
+    --verde:       #27AE60;
+    --laranja:     #E67E22;
+    --texto:       #1A2B3C;
+    --cinza:       #6B7C8E;
+    --borda:       #D0DCF0;
+    --sombra:      rgba(91,155,213,0.12);
+    --fonte-titulo: 'Playfair Display', Georgia, serif;
+    --fonte-corpo:  'Lora', Georgia, serif;
+}
+
+/* ── Base ──────────────────────────────────────────────── */
+html, body,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background-color: var(--fundo) !important;
+    color: var(--texto) !important;
+    font-family: var(--fonte-corpo) !important;
+}
+
+/* ── Sidebar ────────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #EBF2FA 0%, var(--fundo2) 100%) !important;
+    border-right: 3px solid var(--azul-bebe) !important;
+}
+
+[data-testid="stSidebarContent"] * {
+    color: var(--texto) !important;
+    font-family: var(--fonte-corpo) !important;
+}
+
+/* ── Tipografia ─────────────────────────────────────────── */
+h1, h2, h3, h4 {
+    font-family: var(--fonte-titulo) !important;
+    color: var(--azul-esc) !important;
+    letter-spacing: 0.01em;
+}
+
+p, li, span, label, .stMarkdown {
+    font-family: var(--fonte-corpo) !important;
+    color: var(--texto) !important;
+}
+
+/* ── KPIs ───────────────────────────────────────────────── */
+[data-testid="stMetric"] {
+    background: white !important;
+    border: 1.5px solid var(--borda) !important;
+    border-top: 4px solid var(--azul-bebe) !important;
+    border-radius: 10px !important;
+    padding: 16px !important;
+    box-shadow: 0 2px 12px var(--sombra);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+[data-testid="stMetric"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--sombra);
+}
+
+[data-testid="stMetric"] label {
+    color: var(--cinza) !important;
+    font-size: 0.78em !important;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-family: var(--fonte-corpo) !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--azul-esc) !important;
+    font-family: var(--fonte-titulo) !important;
+    font-size: 1.55em !important;
+}
+
+[data-testid="stMetricDelta"] { color: var(--verde) !important; }
+
+/* ── Abas ───────────────────────────────────────────────── */
+[data-baseweb="tab-list"] {
+    background: white !important;
+    border-bottom: 2px solid var(--borda) !important;
+}
+
+[data-baseweb="tab"] {
+    color: var(--cinza) !important;
+    font-family: var(--fonte-corpo) !important;
+    font-size: 0.9em !important;
+    padding: 10px 16px !important;
+    transition: color 0.2s;
+}
+
+[aria-selected="true"] {
+    color: var(--azul-esc) !important;
+    border-bottom: 3px solid var(--azul) !important;
+    font-weight: 600 !important;
+}
+
+/* ── Selects / Sliders ──────────────────────────────────── */
+div[data-baseweb="select"] > div {
+    background-color: white !important;
+    border-color: var(--borda) !important;
+    color: var(--texto) !important;
+}
+
+div[data-baseweb="select"] * { color: var(--texto) !important; }
+
+/* ── Expander — corrige texto arrow_right sobreposto ─────── */
+[data-testid="stExpander"] {
+    background: white !important;
+    border: 1px solid var(--borda) !important;
+    border-radius: 8px !important;
+    margin-top: 8px !important;
+}
+
+/* Esconde o texto literal "arrow_right" do ícone Material Icons */
+[data-testid="stExpander"] details summary div svg ~ span,
+[data-testid="stExpander"] details summary span.material-icons,
+[data-testid="stExpander"] .st-emotion-cache-1h9usn1 {
+    display: none !important;
+    font-size: 0 !important;
+    width: 0 !important;
+    overflow: hidden !important;
+}
+
+[data-testid="stExpander"] summary p {
+    font-family: var(--fonte-corpo) !important;
+    color: var(--azul-esc) !important;
+    font-size: 0.92em !important;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--fundo2); }
+::-webkit-scrollbar-thumb { background: var(--azul-bebe); border-radius: 8px; }
+
+/* ── Caption ────────────────────────────────────────────── */
+[data-testid="stCaptionContainer"] p {
+    color: var(--cinza) !important;
+    font-style: italic;
+    font-size: 0.85em !important;
+}
+
+/* ── Bandeirinha decorativa CSS ─────────────────────────── */
+.bandeirinha-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin: 8px 0;
+}
+.flag {
+    width: 22px;
+    height: 28px;
+    clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);
+    animation: sway 2s ease-in-out infinite;
+}
+.flag:nth-child(even)  { animation-delay: 0.25s; }
+.flag:nth-child(3n)    { animation-delay: 0.5s;  }
+.flag.f-r  { background: #C0392B; }
+.flag.f-y  { background: #E8A020; }
+.flag.f-g  { background: #27AE60; }
+.flag.f-b  { background: #5B9BD5; }
+
+@keyframes sway {
+    0%,100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(4deg); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   FIX DEFINITIVO — Ícones Material Symbols
+   Esconde o texto das ligatures sem remover o ícone SVG
+═══════════════════════════════════════════════════════ */
+
+/* Alvo principal: qualquer span com font Material Symbols */
+span.material-symbols-rounded {
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+    overflow: hidden !important;
+    display: inline-block !important;
+    width: 20px !important;
+    height: 20px !important;
+    vertical-align: middle !important;
+}
+
+/* Botão de colapsar sidebar (keyboard_double_arrow) */
+[data-testid="stSidebarCollapseButton"] button span,
+[data-testid="stSidebarUserContent"] ~ div span.material-symbols-rounded,
+button[kind="header"] span.material-symbols-rounded {
+    font-size: 0 !important;
+    color: transparent !important;
+    overflow: hidden !important;
+}
+
+/* Expander: ícone arrow_right / arrow_drop_down */
+[data-testid="stExpander"] summary span.material-symbols-rounded,
+[data-testid="stExpander"] details > summary > span {
+    font-size: 0 !important;
+    color: transparent !important;
+    overflow: hidden !important;
+    width: 18px !important;
+    height: 18px !important;
+    display: inline-block !important;
+}
+
+/* Força em TODOS os contextos */
+* span.material-symbols-rounded {
+    font-size: 0 !important;
+    color: transparent !important;
+}
+
+
+/* ── Multiselect dropdown — texto visível no modo claro ── */
+div[data-baseweb="popover"] li,
+div[data-baseweb="popover"] [role="option"],
+ul[data-baseweb="menu"] li,
+ul[data-baseweb="menu"] [role="option"],
+[data-baseweb="menu"] * {
+    color: #1A2B3C !important;
+    background-color: white !important;
+}
+
+[data-baseweb="menu"] [aria-selected="true"],
+[data-baseweb="menu"] [data-highlighted="true"],
+[data-baseweb="menu"] li:hover {
+    background-color: #EBF4FF !important;
+    color: #2C5F8A !important;
+}
+
+/* "Select all" */
+[data-baseweb="menu"] li:first-child {
+    color: #2C5F8A !important;
+    font-weight: 600 !important;
+}
+
+/* ── Expander: substitui arrow_right via CSS puro ─────── */
+[data-testid="stExpander"] details > summary span.material-symbols-rounded {
+    font-size: 0 !important;
+    color: transparent !important;
+    overflow: hidden !important;
+}
+
+[data-testid="stExpander"] details > summary span.material-symbols-rounded::after {
+    content: "▶  Expandir tabela";
+    font-size: 13px !important;
+    color: #5B9BD5 !important;
+    font-family: 'Lora', Georgia, serif !important;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+[data-testid="stExpander"] details[open] > summary span.material-symbols-rounded::after {
+    content: "▼  Recolher tabela";
+    color: #2C5F8A !important;
+}
